@@ -1,0 +1,67 @@
+{
+  "name": "weather-forecast-app",
+  "version": "1.0.0",
+  "description": "A beautiful weather forecast app like Apple Weather",
+  "main": "main.js",
+  "author": "Zainab Quadri",
+  "license": "MIT",
+  "homepage": "https://github.com/ZainabQuadri69/weather-forecast-app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ZainabQuadri69/weather-forecast-app.git"
+  },
+  "keywords": [
+    "weather",
+    "forecast",
+    "electron",
+    "desktop-app"
+  ],
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build-win": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.weatherapp.app",
+    "productName": "Weather Forecast",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "style.css",
+      "script.js"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "certificateFile": null,
+      "certificatePassword": null,
+      "signingHashAlgorithms": [
+        "sha256"
+      ],
+      "sign": null
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
